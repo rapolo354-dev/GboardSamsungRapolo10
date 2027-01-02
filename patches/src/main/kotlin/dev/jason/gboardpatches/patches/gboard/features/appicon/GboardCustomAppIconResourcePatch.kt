@@ -12,30 +12,33 @@ import org.w3c.dom.Element
 
 internal const val CUSTOM_APP_ICON_MIPMAP_NAME = "ic_gboardsamsung_app"
 internal const val CUSTOM_APP_ICON_MIPMAP_REF = "@mipmap/$CUSTOM_APP_ICON_MIPMAP_NAME"
-internal const val CUSTOM_APP_ICON_LAYER_NAME = "ic_gboardsamsung_launcher_layer"
-internal const val CUSTOM_APP_ICON_EMPTY_NAME = "ic_gboardsamsung_launcher_empty"
+internal const val CUSTOM_APP_ICON_ROUND_NAME = "${CUSTOM_APP_ICON_MIPMAP_NAME}_round"
+internal const val CUSTOM_APP_ICON_ROUND_REF = "@mipmap/$CUSTOM_APP_ICON_ROUND_NAME"
 
-private const val CLASSPATH_LIGHT_PNG = "/gboard/appicon/ic_gboardsamsung_light.png"
-private const val CLASSPATH_DARK_PNG = "/gboard/appicon/ic_gboardsamsung_dark.png"
-private const val CLASSPATH_LEGACY_PNG = "/gboard/appicon/ic_gboardsamsung_legacy.png"
+// Source files keep the names of the icon pack; APK names are prefixed to avoid Gboard's own.
+private const val PACK = "/gboard/appicon/gboarsung/res"
+private val DENSITIES = listOf("mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi")
+private val LAYERS = listOf("background", "foreground", "monochrome")
 
-internal const val ADAPTIVE_ICON_XML =
+/** Foreground and monochrome are inset so launcher masks do not cut the keys. */
+private fun adaptiveIconXml() =
     "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n" +
         "<adaptive-icon xmlns:android=\"http://schemas.android.com/apk/res/android\">\n" +
-        "    <background android:drawable=\"@drawable/$CUSTOM_APP_ICON_LAYER_NAME\"/>\n" +
-        "    <foreground android:drawable=\"@drawable/$CUSTOM_APP_ICON_EMPTY_NAME\"/>\n" +
+        "    <background android:drawable=\"@drawable/ic_gboarsung_background\"/>\n" +
+        "    <foreground android:drawable=\"@drawable/ic_gboarsung_foreground_inset\"/>\n" +
+        "    <monochrome android:drawable=\"@drawable/ic_gboarsung_monochrome_inset\"/>\n" +
         "</adaptive-icon>\n"
 
-internal const val EMPTY_FOREGROUND_XML =
+private fun insetXml(layer: String) =
     "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n" +
-        "<shape xmlns:android=\"http://schemas.android.com/apk/res/android\" android:shape=\"rectangle\">\n" +
-        "    <solid android:color=\"#00000000\"/>\n" +
-        "</shape>\n"
+        "<inset xmlns:android=\"http://schemas.android.com/apk/res/android\"\n" +
+        "    android:drawable=\"@drawable/ic_gboarsung_$layer\"\n" +
+        "    android:inset=\"10%\"/>\n"
 
 internal val gboardCustomAppIconResourcePatch = resourcePatch(
     description =
-        "Replace Gboard's launcher icon with the GboardSamsung Light/Dark adaptive icon " +
-            "(automatically switches via Android night-mode resources).",
+        "Replace Gboard's launcher icon with the G-Boarsung icon: adaptive on Android 12+, " +
+            "fixed artwork on Android 11 and older.",
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
 
@@ -46,20 +49,35 @@ internal val gboardCustomAppIconResourcePatch = resourcePatch(
 
 context(context: ResourcePatchContext)
 private fun applyCustomAppIcon() = with(context) {
-    val lightBytes = loadBundledIconBytes(CLASSPATH_LIGHT_PNG)
-    val darkBytes = loadBundledIconBytes(CLASSPATH_DARK_PNG)
-    val legacyBytes = loadBundledIconBytes(CLASSPATH_LEGACY_PNG)
+    fun write(path: String, bytes: ByteArray) = writeResourceFile(this[path, false], bytes)
 
-    writeResourceFile(this["res/drawable-nodpi/$CUSTOM_APP_ICON_LAYER_NAME.png", false], lightBytes)
-    writeResourceFile(this["res/drawable-night-nodpi/$CUSTOM_APP_ICON_LAYER_NAME.png", false], darkBytes)
-    writeResourceFile(this["res/drawable/$CUSTOM_APP_ICON_EMPTY_NAME.xml", false], EMPTY_FOREGROUND_XML.toByteArray(Charsets.UTF_8))
-    writeResourceFile(this["res/mipmap-anydpi-v26/$CUSTOM_APP_ICON_MIPMAP_NAME.xml", false], ADAPTIVE_ICON_XML.toByteArray(Charsets.UTF_8))
-    writeResourceFile(this["res/mipmap-xxxhdpi/$CUSTOM_APP_ICON_MIPMAP_NAME.png", false], legacyBytes)
+    val drawables = mutableListOf<String>()
+    for (layer in LAYERS) {
+        val name = "ic_gboarsung_$layer"
+        write("res/drawable/$name.xml", loadBundledIconBytes("$PACK/drawable/ic_launcher_$layer.xml"))
+        drawables += name
+    }
+    for (layer in listOf("foreground", "monochrome")) {
+        val name = "ic_gboarsung_${layer}_inset"
+        write("res/drawable/$name.xml", insetXml(layer).toByteArray(Charsets.UTF_8))
+        drawables += name
+    }
+
+    val icons = listOf(
+        CUSTOM_APP_ICON_MIPMAP_NAME to "ic_launcher",
+        CUSTOM_APP_ICON_ROUND_NAME to "ic_launcher_round",
+    )
+    for ((target, source) in icons) {
+        // Density PNGs serve Android 11 and older; the v31 XML wins from Android 12.
+        for (density in DENSITIES) {
+            write("res/mipmap-$density/$target.png", loadBundledIconBytes("$PACK/mipmap-$density/$source.png"))
+        }
+        write("res/mipmap-anydpi-v31/$target.xml", adaptiveIconXml().toByteArray(Charsets.UTF_8))
+    }
 
     PublicXmlManager(this["res/values/public.xml"]).use { publicIds ->
-        publicIds.createPublicId("drawable", CUSTOM_APP_ICON_LAYER_NAME)
-        publicIds.createPublicId("drawable", CUSTOM_APP_ICON_EMPTY_NAME)
-        publicIds.createPublicId("mipmap", CUSTOM_APP_ICON_MIPMAP_NAME)
+        drawables.forEach { publicIds.createPublicId("drawable", it) }
+        icons.forEach { (target, _) -> publicIds.createPublicId("mipmap", target) }
         document("AndroidManifest.xml").use { manifest ->
             applyCustomAppIconToManifest(manifest)
         }
@@ -73,7 +91,7 @@ internal fun applyCustomAppIconToManifest(manifestDocument: Document) {
     }
     val application = applications.single()
     application.setAttributeNS(ANDROID_NS, "android:icon", CUSTOM_APP_ICON_MIPMAP_REF)
-    application.setAttributeNS(ANDROID_NS, "android:roundIcon", CUSTOM_APP_ICON_MIPMAP_REF)
+    application.setAttributeNS(ANDROID_NS, "android:roundIcon", CUSTOM_APP_ICON_ROUND_REF)
 
     for (tag in listOf("activity", "activity-alias")) {
         for (node in application.childElements(tag).toList()) {
@@ -81,7 +99,7 @@ internal fun applyCustomAppIconToManifest(manifestDocument: Document) {
                 node.setAttributeNS(ANDROID_NS, "android:icon", CUSTOM_APP_ICON_MIPMAP_REF)
             }
             if (node.hasAndroidAttr("roundIcon")) {
-                node.setAttributeNS(ANDROID_NS, "android:roundIcon", CUSTOM_APP_ICON_MIPMAP_REF)
+                node.setAttributeNS(ANDROID_NS, "android:roundIcon", CUSTOM_APP_ICON_ROUND_REF)
             }
         }
     }
