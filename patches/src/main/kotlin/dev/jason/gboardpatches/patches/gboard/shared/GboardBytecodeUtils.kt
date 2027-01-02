@@ -174,7 +174,8 @@ private fun MutableMethod.retainHelperExceptionMetadata(body: String) {
     check(instructionCount == code.instructions.size) {
         "Helper catch label/instruction layout drift: $definingClass->$name"
     }
-    check(code.tryBlocks.isEmpty()) { "Helper assembler already supplied exception metadata" }
+    // Patcher 2.10+ adds the .catch ranges itself; only older patchers need them added here.
+    if (code.tryBlocks.isNotEmpty()) return
     catches.forEach { match ->
         fun index(group: Int): Int = checkNotNull(labels[match.groupValues[group]]) {
             "Undefined helper catch label: ${match.groupValues[group]}"
