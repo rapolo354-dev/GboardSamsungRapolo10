@@ -89,7 +89,7 @@ internal fun applyCustomAppIconToManifest(manifestDocument: Document) {
 
 internal fun loadBundledIconBytes(classpathLocation: String): ByteArray {
     val stream = GboardCustomAppIconResourceMarker::class.java.getResourceAsStream(classpathLocation)
-        ?: error("Missing bundled GboardSamsung icon resource: $classpathLocation")
+        ?: error("Missing bundled G-Boarsung icon resource: $classpathLocation")
     return stream.use { it.readBytes() }
 }
 

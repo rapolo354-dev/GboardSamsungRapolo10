@@ -16338,7 +16338,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Automatically remove an unwanted space before commas, periods, and other punctuation marks (fixes "word ,").</translation>
         <translation locale="ru">Автоматически удаляет лишний пробел перед запятой, точкой и другими знаками (исправляет «слово ,»).</translation>
         <translation locale="uk">Automatically remove an unwanted space before commas, periods, and other punctuation marks (fixes "word ,").</translation>
-        <translation locale="es">Automatically remove an unwanted space before commas, periods, and other punctuation marks (fixes "word ,").</translation>
+        <translation locale="es">Quita el espacio sobrante antes de comas, puntos y otros signos (corrige «palabra ,»).</translation>
         <translation locale="pt">Automatically remove an unwanted space before commas, periods, and other punctuation marks (fixes "word ,").</translation>
         <translation locale="de">Automatically remove an unwanted space before commas, periods, and other punctuation marks (fixes "word ,").</translation>
         <translation locale="fr">Automatically remove an unwanted space before commas, periods, and other punctuation marks (fixes "word ,").</translation>
@@ -16382,7 +16382,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Keys Cafe-style watercolor clouds, color waves, and keycap glow effects.</translation>
         <translation locale="ru">Анимации нажатия в стиле Keys Cafe: акварель, волны цвета под сеткой и подсветка клавиш.</translation>
         <translation locale="uk">Анімації натискання у стилі Keys Cafe: акварель, хвилі кольору під сіткою та підсвічування клавіш.</translation>
-        <translation locale="es">Keys Cafe-style watercolor clouds, color waves, and keycap glow effects.</translation>
+        <translation locale="es">Nubes de acuarela, ondas de color y brillo en las teclas.</translation>
         <translation locale="pt">Keys Cafe-style watercolor clouds, color waves, and keycap glow effects.</translation>
         <translation locale="de">Keys Cafe-style watercolor clouds, color waves, and keycap glow effects.</translation>
         <translation locale="fr">Keys Cafe-style watercolor clouds, color waves, and keycap glow effects.</translation>
@@ -17504,7 +17504,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Import Keys Cafe or custom .zip sound packs with dedicated volume and automatic stock sound mute.</translation>
         <translation locale="ru">Импорт наборов звуков из Keys Cafe (.zip), свой ползунок громкости и автоотключение штатного звука.</translation>
         <translation locale="uk">Import Keys Cafe or custom .zip sound packs with dedicated volume and automatic stock sound mute.</translation>
-        <translation locale="es">Import Keys Cafe or custom .zip sound packs with dedicated volume and automatic stock sound mute.</translation>
+        <translation locale="es">Importa paquetes de sonidos .zip, con volumen propio y silencio del sonido original.</translation>
         <translation locale="pt">Import Keys Cafe or custom .zip sound packs with dedicated volume and automatic stock sound mute.</translation>
         <translation locale="de">Import Keys Cafe or custom .zip sound packs with dedicated volume and automatic stock sound mute.</translation>
         <translation locale="fr">Import Keys Cafe or custom .zip sound packs with dedicated volume and automatic stock sound mute.</translation>
@@ -17548,7 +17548,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Note: enabling this automatically disables Gboard's stock keypress sound to prevent double clicks.</translation>
         <translation locale="ru">Внимание: при включении штатный звук нажатия Gboard отключается автоматически, чтобы избежать двойного щелчка.</translation>
         <translation locale="uk">Увага: при увімкненні штатний звук натискання Gboard вимикається автоматично.</translation>
-        <translation locale="es">Note: enabling this automatically disables Gboard's stock keypress sound to prevent double clicks.</translation>
+        <translation locale="es">Al activarlo se desactiva el sonido original de Gboard para evitar clics dobles.</translation>
         <translation locale="pt">Note: enabling this automatically disables Gboard's stock keypress sound to prevent double clicks.</translation>
         <translation locale="de">Note: enabling this automatically disables Gboard's stock keypress sound to prevent double clicks.</translation>
         <translation locale="fr">Note: enabling this automatically disables Gboard's stock keypress sound to prevent double clicks.</translation>
@@ -17724,7 +17724,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Select KeysCafe-Sounds.zip or any .zip with .ogg/.wav key sounds.</translation>
         <translation locale="ru">Выберите KeysCafe-Sounds.zip или любой .zip с .ogg/.wav звуками.</translation>
         <translation locale="uk">Select KeysCafe-Sounds.zip or any .zip with .ogg/.wav key sounds.</translation>
-        <translation locale="es">Select KeysCafe-Sounds.zip or any .zip with .ogg/.wav key sounds.</translation>
+        <translation locale="es">Elige un .zip con sonidos .ogg o .wav.</translation>
         <translation locale="pt">Select KeysCafe-Sounds.zip or any .zip with .ogg/.wav key sounds.</translation>
         <translation locale="de">Select KeysCafe-Sounds.zip or any .zip with .ogg/.wav key sounds.</translation>
         <translation locale="fr">Select KeysCafe-Sounds.zip or any .zip with .ogg/.wav key sounds.</translation>
@@ -17812,7 +17812,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Delete all imported custom key sound packs and restore stock sound.</translation>
         <translation locale="ru">Удаляет загруженные наборы звуков и возвращает штатный звук.</translation>
         <translation locale="uk">Delete all imported custom key sound packs and restore stock sound.</translation>
-        <translation locale="es">Delete all imported custom key sound packs and restore stock sound.</translation>
+        <translation locale="es">Elimina los paquetes importados y restaura el sonido original.</translation>
         <translation locale="pt">Delete all imported custom key sound packs and restore stock sound.</translation>
         <translation locale="de">Delete all imported custom key sound packs and restore stock sound.</translation>
         <translation locale="fr">Delete all imported custom key sound packs and restore stock sound.</translation>
@@ -17856,7 +17856,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Turn all visual keyboard and key color effects on or off with one tap.</translation>
         <translation locale="ru">Включает или выключает все визуальные эффекты клавиатуры и клавиш одним нажатием.</translation>
         <translation locale="uk">Вмикає або вимикає всі візуальні ефекти клавіатури та клавіш одним натисканням.</translation>
-        <translation locale="es">Turn all visual keyboard and key color effects on or off with one tap.</translation>
+        <translation locale="es">Activa o desactiva todos los efectos visuales con un toque.</translation>
         <translation locale="pt">Turn all visual keyboard and key color effects on or off with one tap.</translation>
         <translation locale="de">Turn all visual keyboard and key color effects on or off with one tap.</translation>
         <translation locale="fr">Turn all visual keyboard and key color effects on or off with one tap.</translation>
@@ -18274,7 +18274,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Remove the vertical lines between words in the suggestion strip for a cleaner Samsung-like look.</translation>
         <translation locale="ru">Убирает вертикальные чёрточки между словами в строке прогнозирования — чистый вид как в клавиатуре Samsung.</translation>
         <translation locale="uk">Прибирає вертикальні риски між словами у рядку підказок — чистий вигляд як у клавіатурі Samsung.</translation>
-        <translation locale="es">Remove the vertical lines between words in the suggestion strip for a cleaner Samsung-like look.</translation>
+        <translation locale="es">Quita las líneas verticales entre las palabras sugeridas.</translation>
         <translation locale="pt">Remove the vertical lines between words in the suggestion strip for a cleaner Samsung-like look.</translation>
         <translation locale="de">Remove the vertical lines between words in the suggestion strip for a cleaner Samsung-like look.</translation>
         <translation locale="fr">Remove the vertical lines between words in the suggestion strip for a cleaner Samsung-like look.</translation>
@@ -18318,7 +18318,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Animate tapped words in the top suggestion bar using Key Motion. Automatically turns off Smooth suggestion animations.</translation>
         <translation locale="ru">Применяет анимацию движения клавиш к словам в строке прогнозирования. При включении автоматически отключает «Плавную анимацию подсказок».</translation>
         <translation locale="uk">Застосовує анімацію руху клавіш до слів у рядку підказок. Автоматично вимикає «Плавну анімацію підказок».</translation>
-        <translation locale="es">Animate tapped words in the top suggestion bar using Key Motion. Automatically turns off Smooth suggestion animations.</translation>
+        <translation locale="es">Anima las palabras tocadas en la barra de sugerencias. Desactiva las animaciones suaves.</translation>
         <translation locale="pt">Animate tapped words in the top suggestion bar using Key Motion. Automatically turns off Smooth suggestion animations.</translation>
         <translation locale="de">Animate tapped words in the top suggestion bar using Key Motion. Automatically turns off Smooth suggestion animations.</translation>
         <translation locale="fr">Animate tapped words in the top suggestion bar using Key Motion. Automatically turns off Smooth suggestion animations.</translation>
@@ -18494,7 +18494,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Local WPM speed, accuracy, mini-keyboard typo heatmap, and Top-3 frequent typos.</translation>
         <translation locale="ru">Локальная скорость WPM, точность, карта опечаток на мини-клавиатуре и топ-3 опечаток.</translation>
         <translation locale="uk">Локальна швидкість WPM, точність, карта помилок на міні-клавіатурі та топ-3 помилок.</translation>
-        <translation locale="es">Local WPM speed, accuracy, mini-keyboard typo heatmap, and Top-3 frequent typos.</translation>
+        <translation locale="es">Velocidad, precisión, mapa de errores y los 3 errores más frecuentes, sin salir del teléfono.</translation>
         <translation locale="pt">Local WPM speed, accuracy, mini-keyboard typo heatmap, and Top-3 frequent typos.</translation>
         <translation locale="de">Local WPM speed, accuracy, mini-keyboard typo heatmap, and Top-3 frequent typos.</translation>
         <translation locale="fr">Local WPM speed, accuracy, mini-keyboard typo heatmap, and Top-3 frequent typos.</translation>
@@ -18560,7 +18560,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Counts speed, accuracy, and single-key typo pairs locally. Auto-paused in passwords and Incognito.</translation>
         <translation locale="ru">Считает скорость, точность и пары опечаток локально. Автопауза в паролях и Инкогнито.</translation>
         <translation locale="uk">Рахує швидкість, точність і пари помилок локально. Автопауза в паролях та Інкогніто.</translation>
-        <translation locale="es">Counts speed, accuracy, and single-key typo pairs locally. Auto-paused in passwords and Incognito.</translation>
+        <translation locale="es">Cuenta velocidad, precisión y errores en el teléfono. Se pausa en contraseñas e incógnito.</translation>
         <translation locale="pt">Counts speed, accuracy, and single-key typo pairs locally. Auto-paused in passwords and Incognito.</translation>
         <translation locale="de">Counts speed, accuracy, and single-key typo pairs locally. Auto-paused in passwords and Incognito.</translation>
         <translation locale="fr">Counts speed, accuracy, and single-key typo pairs locally. Auto-paused in passwords and Incognito.</translation>
@@ -18802,7 +18802,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">No typed words are stored. Auto-paused in passwords and Incognito.</translation>
         <translation locale="ru">Текст не сохраняется. Автопауза в паролях и Инкогнито.</translation>
         <translation locale="uk">Текст не зберігається. Автопауза в паролях та Інкогніто.</translation>
-        <translation locale="es">No typed words are stored. Auto-paused in passwords and Incognito.</translation>
+        <translation locale="es">No se guardan las palabras escritas. Se pausa en contraseñas e incógnito.</translation>
         <translation locale="pt">No typed words are stored. Auto-paused in passwords and Incognito.</translation>
         <translation locale="de">No typed words are stored. Auto-paused in passwords and Incognito.</translation>
         <translation locale="fr">No typed words are stored. Auto-paused in passwords and Incognito.</translation>
@@ -27664,7 +27664,7 @@ Added localizations for all icons and labels in the tools menu: they now automat
         <translation locale="en">While typing</translation>
         <translation locale="ru">While typing</translation>
         <translation locale="uk">While typing</translation>
-        <translation locale="es">While typing</translation>
+        <translation locale="es">Al escribir</translation>
         <translation locale="pt">While typing</translation>
         <translation locale="de">While typing</translation>
         <translation locale="fr">While typing</translation>
@@ -27686,7 +27686,7 @@ Added localizations for all icons and labels in the tools menu: they now automat
         <translation locale="en">Suggest stickers while typing</translation>
         <translation locale="ru">Suggest stickers while typing</translation>
         <translation locale="uk">Suggest stickers while typing</translation>
-        <translation locale="es">Suggest stickers while typing</translation>
+        <translation locale="es">Sugerir stickers al escribir</translation>
         <translation locale="pt">Suggest stickers while typing</translation>
         <translation locale="de">Suggest stickers while typing</translation>
         <translation locale="fr">Suggest stickers while typing</translation>
@@ -27708,7 +27708,7 @@ Added localizations for all icons and labels in the tools menu: they now automat
         <translation locale="en">Type one of a sticker\'s tags, then tap the sticker above the keyboard to send it.</translation>
         <translation locale="ru">Type one of a sticker\'s tags, then tap the sticker above the keyboard to send it.</translation>
         <translation locale="uk">Type one of a sticker\'s tags, then tap the sticker above the keyboard to send it.</translation>
-        <translation locale="es">Type one of a sticker\'s tags, then tap the sticker above the keyboard to send it.</translation>
+        <translation locale="es">Escribe una etiqueta y toca el sticker para enviarlo.</translation>
         <translation locale="pt">Type one of a sticker\'s tags, then tap the sticker above the keyboard to send it.</translation>
         <translation locale="de">Type one of a sticker\'s tags, then tap the sticker above the keyboard to send it.</translation>
         <translation locale="fr">Type one of a sticker\'s tags, then tap the sticker above the keyboard to send it.</translation>
@@ -27906,7 +27906,7 @@ Added localizations for all icons and labels in the tools menu: they now automat
         <translation locale="en">This app doesn\'t accept stickers here.</translation>
         <translation locale="ru">This app doesn\'t accept stickers here.</translation>
         <translation locale="uk">This app doesn\'t accept stickers here.</translation>
-        <translation locale="es">This app doesn\'t accept stickers here.</translation>
+        <translation locale="es">Esta aplicación no admite stickers aquí.</translation>
         <translation locale="pt">This app doesn\'t accept stickers here.</translation>
         <translation locale="de">This app doesn\'t accept stickers here.</translation>
         <translation locale="fr">This app doesn\'t accept stickers here.</translation>

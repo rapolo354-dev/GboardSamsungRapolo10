@@ -42,6 +42,18 @@ final class GboardSupportCoffeeDialog {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
             return;
         }
+        boolean es = "es".equals(java.util.Locale.getDefault().getLanguage());
+        new android.app.AlertDialog.Builder(activity)
+                .setTitle(es ? "Apoyar al autor" : "Support the author")
+                .setMessage(es ? "Próximamente." : "Coming soon.")
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
+    }
+
+    private static void showLegacy(Activity activity, boolean nightMode) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+            return;
+        }
         try {
             GboardChangelogLocales.Ui ui = GboardChangelogLocales.ui(activity);
             Dialog dialog = new Dialog(activity);

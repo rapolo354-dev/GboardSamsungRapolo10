@@ -48,7 +48,7 @@ import java.net.URL;
  */
 final class GboardAboutDialog {
     static final String GITHUB_URL = "https://github.com/rapolo354-dev/G-Boarsung";
-    static final String TELEGRAM_URL = "https://t.me/vortex_node";
+    static final String TELEGRAM_URL = "https://t.me/Rapolo10";
     static final String MORPHE_SOURCE_URL =
             "https://raw.githubusercontent.com/rapolo354-dev/G-Boarsung/main/patches-bundle.json";
     private static final String LATEST_RELEASE_API =
@@ -232,7 +232,7 @@ final class GboardAboutDialog {
 
             buttons.addView(buildPillButton(
                     activity,
-                    "Telegram (@vortex_node)",
+                    "Telegram (@Rapolo10)",
                     nightMode ? GboardDynamicColor.map(0x220284C7) : GboardDynamicColor.map(0x140284C7),
                     nightMode ? GboardDynamicColor.map(0xAA38BDF8) : GboardDynamicColor.map(0x880284C7),
                     nightMode ? GboardDynamicColor.map(0xFF7DD3FC) : GboardDynamicColor.map(0xFF0369A1),
@@ -248,6 +248,15 @@ final class GboardAboutDialog {
                     () -> openUrl(activity, MORPHE_SOURCE_URL)),
                     pillLp(activity, 0));
 
+            TextView credits = new TextView(activity);
+            credits.setText("es".equals(java.util.Locale.getDefault().getLanguage())
+                    ? "Por Rapolo10. Créditos: GboardSamsung (Vortex Node), Gboard-patches (Jason Wu), havaem y GLYPHCHEMY. GPL-3.0."
+                    : "By Rapolo10. Credits: GboardSamsung (Vortex Node), Gboard-patches (Jason Wu), havaem and GLYPHCHEMY. GPL-3.0.");
+            credits.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+            credits.setTextColor(GboardDynamicColor.map(nightMode ? 0xFF8592A6 : 0xFF4B5565));
+            credits.setGravity(Gravity.CENTER);
+            credits.setPadding(0, dp(activity, 12), 0, dp(activity, 12));
+            root.addView(credits);
             root.addView(buttons, btnsLp);
             dialog.setContentView(root);
 

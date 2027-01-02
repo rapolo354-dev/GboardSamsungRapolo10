@@ -609,7 +609,7 @@ private data class SettingsIdentity(
 )
 
 private const val DEFAULT_DOUBLE_PREFIX =
-    "gboardsamsung.gboardsamsung.com.google.android.inputmethod.latin"
+    "gboardsamsung.g_boardsung.com.google.android.inputmethod.latin.dev_rapolo10"
 private const val LEGACY_DOUBLE_PREFIX =
     "dev.jason.dev.jason.com.google.android.inputmethod.latin"
 

@@ -121,7 +121,7 @@ public final class GboardPatchesSettingsActivity extends Activity
     private static final String GBOARD_PACKAGE_STABLE =
             "com.google.android.inputmethod.latin";
     private static final String GBOARD_PACKAGE_SAMSUNG_DEFAULT =
-            "gboardsamsung.com.google.android.inputmethod.latin";
+            "g_boardsung.com.google.android.inputmethod.latin.dev_rapolo10";
     private static final String GBOARD_PACKAGE_JASON_DEV =
             "com.google.android.inputmethod.latin.jason.dev";
     private static final String GBOARD_PACKAGE_REVERSED_DEV =

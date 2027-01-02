@@ -57,7 +57,7 @@ public final class GboardWhatsNewSheet {
     }
 
     private static final String GITHUB_URL = "https://github.com/rapolo354-dev/G-Boarsung";
-    private static final String TELEGRAM_URL = "https://t.me/vortex_node";
+    private static final String TELEGRAM_URL = "https://t.me/Rapolo10";
 
     private static final String ASSET_HERO_VIDEO =
             "settings-previews/whatsnew/amoled_keys_cafe.mp4";
@@ -181,6 +181,88 @@ public final class GboardWhatsNewSheet {
     }
 
     public static void show(Activity activity, boolean nightMode) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+            return;
+        }
+        try {
+            GboardChangelogLocales.CurrentRelease release =
+                    GboardChangelogLocales.currentRelease(activity);
+            boolean es = "es".equals(java.util.Locale.getDefault().getLanguage());
+            int surface = GboardDynamicColor.map(nightMode ? 0xFF161B24 : 0xFFF2F5FA);
+            int card = GboardDynamicColor.map(nightMode ? 0xFF202734 : 0xFFFFFFFF);
+            int text = GboardDynamicColor.map(nightMode ? 0xFFEDF1F7 : 0xFF141820);
+            int accent = GboardDynamicColor.map(nightMode ? 0xFF4B8BF5 : 0xFF0A66FF);
+            int onAccent = GboardDynamicColor.map(nightMode ? 0xFF06101F : 0xFFFFFFFF);
+
+            final Dialog dialog = new Dialog(activity);
+            dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+            LinearLayout column = new LinearLayout(activity);
+            column.setOrientation(LinearLayout.VERTICAL);
+            column.setPadding(dp(activity, 20), dp(activity, 24), dp(activity, 20), dp(activity, 20));
+
+            column.addView(newsText(activity, es ? "Novedades" : "What's new", text, 28, true));
+            column.addView(newsText(activity, "G-Boarsung " + CURRENT_PATCHES_VERSION, accent, 15, true));
+            column.addView(newsText(activity, release.highlights, text, 15, false));
+
+            for (int index = 0; index < release.features.length; index++) {
+                TextView item = newsText(activity, release.features[index], text, 15, false);
+                float top = dp(activity, index == 0 ? 24 : 6);
+                float bottom = dp(activity, index == release.features.length - 1 ? 24 : 6);
+                GradientDrawable shape = new GradientDrawable();
+                shape.setColor(card);
+                shape.setCornerRadii(new float[] {top, top, top, top, bottom, bottom, bottom, bottom});
+                item.setBackground(shape);
+                item.setPadding(dp(activity, 18), dp(activity, 14), dp(activity, 18), dp(activity, 14));
+                LinearLayout.LayoutParams params = cardMarginLp(activity, 0);
+                params.topMargin = dp(activity, index == 0 ? 16 : 3);
+                column.addView(item, params);
+            }
+
+            LinearLayout.LayoutParams first = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, dp(activity, 52));
+            first.topMargin = dp(activity, 20);
+            column.addView(makeActionButton(activity, "Telegram (@Rapolo10)", accent,
+                    () -> openUrl(activity, TELEGRAM_URL)), first);
+            LinearLayout.LayoutParams next = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, dp(activity, 52));
+            next.topMargin = dp(activity, 8);
+            Button close = makeActionButton(activity, es ? "Listo" : "Done", accent, dialog::dismiss);
+            close.setTextColor(onAccent);
+            column.addView(close, next);
+
+            ScrollView scroll = new ScrollView(activity);
+            scroll.addView(column);
+            GradientDrawable background = new GradientDrawable();
+            background.setColor(surface);
+            background.setCornerRadius(dp(activity, 32));
+            scroll.setBackground(background);
+            scroll.setClipToOutline(true);
+            dialog.setContentView(scroll);
+
+            Window window = dialog.getWindow();
+            if (window != null) {
+                window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+                DisplayMetrics metrics = activity.getResources().getDisplayMetrics();
+                window.setLayout(Math.min(metrics.widthPixels - dp(activity, 24), dp(activity, 480)),
+                        ViewGroup.LayoutParams.WRAP_CONTENT);
+            }
+            dialog.show();
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static TextView newsText(
+            Context context, String value, int color, float sp, boolean bold) {
+        TextView view = new TextView(context);
+        view.setText(value);
+        view.setTextColor(color);
+        view.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
+        if (bold) view.setTypeface(Typeface.DEFAULT_BOLD);
+        view.setPadding(0, 0, 0, dp(context, 4));
+        return view;
+    }
+
+    private static void showLegacy(Activity activity, boolean nightMode) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
             return;
         }

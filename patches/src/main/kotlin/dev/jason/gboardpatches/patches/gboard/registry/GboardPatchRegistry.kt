@@ -313,8 +313,8 @@ val gboardSamsungSpacebarGesturesPatch = gboardPublicResourcePatch(
 val gboardCustomAppIconPatch = gboardPublicResourcePatch(
     featureId = "custom_app_icon",
     name = "Custom App Icon",
-    description = "Replace Gboard's launcher icon with the GboardSamsung Light/Dark adaptive icon.\n" +
-        "Заменяет иконку приложения на фирменную адаптивную иконку GboardSamsung (светлая и тёмная темы).",
+    description = "Replace Gboard's launcher icon with the G-Boarsung Light/Dark adaptive icon.\n" +
+        "Заменяет иконку приложения на фирменную адаптивную иконку G-Boarsung (светлая и тёмная темы).",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -960,9 +960,9 @@ val gboardSettingsHomepagePatch = gboardPublicResourcePatch(
 val gboardPackageRenamePatch = gboardPublicResourcePatch(
     featureId = "package_rename",
     name = "Package Rename",
-    description = "Configure the Android package name (default gboardsamsung.com.google.android.inputmethod.latin, " +
+    description = "Configure the Android package name (default g_boardsung.com.google.android.inputmethod.latin.dev_rapolo10, " +
         "official com.google.android.inputmethod.latin, or a custom package ID) and allow a custom app name.\n" +
-        "Позволяет задать имя Android-пакета (по умолчанию gboardsamsung.com.google.android.inputmethod.latin, " +
+        "Позволяет задать имя Android-пакета (по умолчанию g_boardsung.com.google.android.inputmethod.latin.dev_rapolo10, " +
         "официальный com.google.android.inputmethod.latin или собственный ID пакета) и пользовательское название приложения.",
     default = true,
 ) {
@@ -987,9 +987,9 @@ val gboardPackageRenamePatch = gboardPublicResourcePatch(
 
     val appDisplayName = stringOption(
         key = "app_display_name",
-        default = "GboardSamsung",
+        default = "G-Boarsung",
         values = linkedMapOf(
-            "GboardSamsung" to "GboardSamsung",
+            "G-Boarsung" to "G-Boarsung",
             "Gboard" to "Gboard",
             "Gboard Dev" to "Gboard Dev",
             "Gboard Patches" to "Gboard Patches",

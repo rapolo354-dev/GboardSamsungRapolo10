@@ -85,7 +85,15 @@ public final class GboardSupportCoffeeFeature implements GboardPatchesSettingsCo
     public GboardPatchesSettingsContract.Screen buildScreen(
             GboardPatchesSettingsContract.FeatureHost host) {
         GboardPatchesSettingsContract.CustomViewRow cardRow =
-                new GboardPatchesSettingsContract.CustomViewRow(h -> buildSupportCard(h));
+                new GboardPatchesSettingsContract.CustomViewRow(h -> {
+                    android.widget.TextView soon = new android.widget.TextView(h.getContext());
+                    soon.setText("es".equals(java.util.Locale.getDefault().getLanguage())
+                            ? "Próximamente." : "Coming soon.");
+                    soon.setTextSize(16f);
+                    soon.setGravity(android.view.Gravity.CENTER);
+                    soon.setPadding(48, 96, 48, 96);
+                    return soon;
+                });
 
         return new GboardPatchesSettingsContract.Screen(
                 entryTitle,
